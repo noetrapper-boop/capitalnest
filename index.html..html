@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CapitalNest — Where Great Ideas Find Capital</title>
+<style>
+:root{--navy:#10253f;--gold:#d7b56d;--paper:#f4f6f9;--ink:#17283d;--muted:#687789;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif}
+header{background:var(--navy);color:white;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.brand{font-weight:800;letter-spacing:2px;font-size:19px;color:white}.brand span{color:var(--gold)}
+nav{display:flex;gap:7px;flex-wrap:wrap}button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:11px 15px;font-weight:650}
+nav button{background:transparent;color:white;padding:9px 10px}nav button:hover,nav button.active{background:#ffffff1c;color:var(--gold)}
+.primary{background:var(--gold);color:var(--navy)}.secondary{background:var(--navy);color:white}.outline{border:1px solid #c7d0dc;background:white;color:var(--navy)}
+main{max-width:1100px;margin:auto;padding:28px 20px 60px}.page{display:none}.page.active{display:block}
+.hero{background:var(--navy);color:white;border-radius:18px;padding:54px 7%;display:grid;grid-template-columns:1.5fr 1fr;gap:25px;align-items:center}
+.hero h1{font-size:clamp(34px,6vw,56px);line-height:1.08;margin:12px 0}.hero p{color:#dce4ed;line-height:1.7;max-width:570px}
+.kicker{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.hero-mark{border:1px solid #d7b56d66;border-radius:50%;width:190px;height:190px;display:grid;place-items:center;margin:auto;color:var(--gold);font-size:58px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:35px 0 15px}.section-head h2{margin:0;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.card{background:white;border:1px solid #e3e8ee;border-radius:13px;padding:20px;box-shadow:0 5px 18px #10253f0a}.card h3{margin:8px 0;color:var(--navy)}.card p{color:var(--muted);line-height:1.55}.tag{display:inline-block;background:#f6efdf;color:#795d26;border-radius:30px;padding:5px 9px;font-size:11px;font-weight:700}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:15px}.form-wrap{max-width:520px;margin:25px auto;background:white;border-radius:15px;padding:25px;box-shadow:0 5px 22px #10253f10}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}input,select{width:100%;padding:12px;border:1px solid #cfd7e1;border-radius:8px;font:inherit;background:white}small,.muted{color:var(--muted)}.notice{background:#fff8e8;border:1px solid #ead7a9;border-radius:9px;padding:12px;color:#6e5727;font-size:13px;line-height:1.5}
+.stat{font-size:28px;font-weight:800;color:var(--navy)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs button.selected{background:var(--navy);color:white}
+footer{background:var(--navy);color:#dce4ed;padding:25px 5%;text-align:center;font-size:13px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#17283d;color:white;padding:12px 18px;border-radius:9px;display:none;z-index:10;max-width:90%;text-align:center}
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding:35px 25px}.hero-mark{width:125px;height:125px;font-size:42px}.split{grid-template-columns:1fr}header{position:static}}
+
+/* Dashboard upgrade */
+.dash-shell{display:grid;grid-template-columns:210px 1fr;gap:20px;margin-top:22px;align-items:start}
+.dash-side{background:var(--navy);padding:14px;border-radius:14px;display:grid;gap:7px;position:sticky;top:18px}
+.dash-side button{background:transparent;color:#e9eef5;text-align:left;padding:12px}
+.dash-side button.selected,.dash-side button:hover{background:#ffffff1c;color:var(--gold)}
+.dash-content{min-width:0}.dash-panel{display:none}.dash-panel.active{display:block}
+.dash-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.dash-top h2{margin:0;color:var(--navy)}
+.dash-stat{font-size:30px;font-weight:800;color:var(--navy);margin-top:8px}
+.dash-list{display:grid;gap:10px}.dash-item{background:white;border:1px solid #e3e8ee;border-radius:11px;padding:14px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.dash-item p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.dash-empty{padding:22px;text-align:center;color:var(--muted);background:white;border:1px dashed #cbd5df;border-radius:12px}
+.dash-form{background:white;border:1px solid #e3e8ee;border-radius:13px;padding:18px;margin-top:16px}
+.dash-form textarea{width:100%;min-height:90px;padding:12px;border:1px solid #cfd7e1;border-radius:8px;font:inherit;resize:vertical}
+.dash-form .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.profile-line{padding:13px 0;border-bottom:1px solid #e8edf2}.profile-line:last-child{border:0}
+@media(max-width:700px){.dash-shell{grid-template-columns:1fr}.dash-side{position:static;display:flex;overflow-x:auto;gap:5px}.dash-side button{white-space:nowrap;text-align:center;padding:10px}.dash-form .form-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">CAPITAL<span>NEST</span></div>
+  <nav aria-label="Main navigation">
+    <button class="active" data-page="home">Home</button>
+    <button data-page="explore">Explore</button>
+    <button data-page="giving">Giving</button>
+    <button data-page="ventures">Ventures</button>
+    <button data-page="how">How It Works</button>
+    <button data-page="login">Log In</button>
+    <button class="primary" data-page="signup">Join Now</button>
+  </nav>
+</header>
+<main>
+<section id="home" class="page active">
+  <div class="hero">
+    <div><div class="kicker">Ideas deserve a chance</div><h1>Where Great Ideas Find Capital.</h1><p>CapitalNest brings people with meaningful ideas together with people who want to support them. Discover campaigns, support causes and explore business opportunities.</p>
+      <div class="actions"><button class="primary" data-page="explore">Explore Campaigns</button><button class="outline" data-page="signup">Start Fundraising</button></div>
+    </div><div class="hero-mark">✧</div>
+  </div>
+  <div class="section-head"><h2>Two ways to make an impact</h2></div>
+  <div class="split">
+    <article class="card"><span class="tag">CAPITALNEST GIVING</span><h3>Support what matters</h3><p>Help people, communities and creative projects through donations. Giving does not promise a financial return.</p><button class="secondary" data-page="giving">Explore Giving</button></article>
+    <article class="card"><span class="tag">CAPITALNEST VENTURES</span><h3>Explore business opportunities</h3><p>Learn about potential business funding opportunities, with clear information about risks and terms.</p><button class="secondary" data-page="ventures">Explore Ventures</button></article>
+  </div>
+  <div class="section-head"><h2>Featured campaigns</h2><button class="outline" data-page="explore">View all</button></div>
+  <div class="grid">
+    <article class="card"><span class="tag">COMMUNITY</span><h3>Clean Water for Communities</h3><p>Demo campaign supporting access to clean water.</p><button class="outline" data-page="campaign">View campaign</button></article>
+    <article class="card"><span class="tag">EDUCATION</span><h3>Learning Tools for Students</h3><p>Demo campaign helping students access learning resources.</p><button class="outline" data-page="campaign">View campaign</button></article>
+    <article class="card"><span class="tag">INNOVATION</span><h3>Green Energy Idea</h3><p>Demo opportunity focused on cleaner energy solutions.</p><button class="outline" data-page="campaign">View campaign</button></article>
+  </div>
+</section>
+<section id="explore" class="page">
+  <div class="kicker">Discover opportunities</div><h1>Explore CapitalNest</h1><p class="muted">Browse sample campaigns. These examples are fictional and for demonstration only.</p>
+  <div class="grid">
+    <article class="card"><span class="tag">GIVING</span><h3>Clean Water for Communities</h3><p>Community development · Demo listing</p><button class="secondary" data-page="campaign">View details</button></article>
+    <article class="card"><span class="tag">GIVING</span><h3>Learning Tools for Students</h3><p>Education · Demo listing</p><button class="secondary" data-page="campaign">View details</button></article>
+    <article class="card"><span class="tag">VENTURES</span><h3>Green Energy Idea</h3><p>Business concept · Demo listing</p><button class="secondary" data-page="campaign">View details</button></article>
+  </div>
+</section>
+<section id="giving" class="page">
+  <div class="kicker">CapitalNest Giving</div><h1>Support causes that matter.</h1><p class="muted">Giving campaigns are based on donations and do not promise a financial return.</p>
+  <div class="grid"><article class="card"><h3>Personal causes</h3><p>Support people facing a difficult moment.</p></article><article class="card"><h3>Education</h3><p>Help learners and education initiatives.</p></article><article class="card"><h3>Community projects</h3><p>Support projects designed to benefit communities.</p></article></div>
+  <div class="actions"><button class="primary" data-page="signup">Create a demo campaign</button><button class="outline" data-page="explore">Browse campaigns</button></div>
+</section>
+<section id="ventures" class="page">
+  <div class="kicker">CapitalNest Ventures</div><h1>Explore business funding.</h1><p class="muted">A concept area for eligible business opportunities. No investments or transactions are available in this prototype.</p>
+  <div class="grid"><article class="card"><h3>Business opportunities</h3><p>Review a business concept and its proposed funding needs.</p></article><article class="card"><h3>Clear information</h3><p>Investment terms, risks and eligibility must be explained before any real offer.</p></article><article class="card"><h3>Investor education</h3><p>Understand that investments can lose value and returns are never guaranteed.</p></article></div>
+  <div class="notice">Investment features must remain disabled until the platform has the required legal approvals, regulated partners and appropriate adult oversight.</div>
+</section>
+<section id="how" class="page">
+  <div class="kicker">Simple and transparent</div><h1>How CapitalNest works</h1>
+  <div class="grid"><article class="card"><div class="stat">01</div><h3>Discover</h3><p>Explore causes and business concepts shared on the platform.</p></article><article class="card"><div class="stat">02</div><h3>Understand</h3><p>Read the campaign details, purpose, terms and relevant risks.</p></article><article class="card"><div class="stat">03</div><h3>Connect</h3><p>Choose how you may want to support an eligible campaign when the platform is properly launched.</p></article></div>
+</section>
+<section id="campaign" class="page">
+  <div class="kicker">Sample listing</div><h1>Campaign details</h1><article class="card"><span class="tag">DEMO ONLY</span><h2>Community Opportunity</h2><p>This is sample content to demonstrate how a campaign details page could look. No real organisation, fundraising target or transaction is represented.</p><div class="notice">No donations, investments or payments can be made through this demo.</div><div class="actions"><button class="primary" data-page="explore">Back to Explore</button><button class="outline" data-page="signup">Create account</button></div></article>
+</section>
+<section id="signup" class="page">
+  <div class="form-wrap"><div class="kicker">Join CapitalNest</div><h1>Create your demo account</h1><p class="muted">Try the form using fictional details. Nothing is sent or stored.</p>
+    <form id="signupForm"><label for="displayName">Display name</label><input id="displayName" required placeholder="Your display name"><label for="email">Email address</label><input id="email" type="email" required placeholder="you@example.com"><label for="role">I want to</label><select id="role"><option>Explore the platform</option><option>Create campaigns</option><option>Support campaigns</option><option>Learn about business opportunities</option></select><button class="primary" type="submit" style="width:100%;margin-top:18px">Create demo account</button></form>
+    <p class="muted">Already exploring? <button class="outline" data-page="login">Log in</button></p><div class="notice">Demo only: do not enter real passwords, payment details or sensitive personal information.</div>
+  </div>
+</section>
+<section id="login" class="page">
+  <div class="form-wrap"><div class="kicker">Welcome back</div><h1>Log in</h1><p class="muted">This is a visual demonstration, not a real account system.</p>
+    <form id="loginForm"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" required placeholder="demo@example.com"><button class="primary" type="submit" style="width:100%;margin-top:18px">Continue to demo dashboard</button></form>
+    <p class="muted">New to CapitalNest? <button class="outline" data-page="signup">Create an account</button></p>
+  </div>
+</section>
+<section id="dashboard" class="page">
+  <div class="kicker">Your space</div>
+  <div class="dash-top"><div><h1 style="margin:8px 0">Dashboard</h1><p class="muted" style="margin:0">A sample workspace to explore CapitalNest.</p></div><span class="tag">DEMO ACCOUNT</span></div>
+  <div class="notice">Demo only. Changes are temporary and are not saved to an account. No real fundraising, payments or investments are available.</div>
+  <div class="tabs" aria-label="Choose demo role"><button class="selected" data-role="fundraiser">Fundraiser</button><button data-role="supporter">Supporter</button><button data-role="investor">Investor interest</button></div>
+  <div class="dash-shell">
+    <aside class="dash-side" aria-label="Dashboard sections">
+      <button class="selected" data-dash="overview">Overview</button>
+      <button data-dash="campaigns">My Campaigns</button>
+      <button data-dash="activity">My Activity</button>
+      <button data-dash="notifications">Notifications <span class="tag">2</span></button>
+      <button data-dash="profile">Profile</button>
+    </aside>
+    <div class="dash-content">
+      <div class="dash-panel active" id="dash-overview">
+        <h2 id="welcomeTitle">Welcome to your dashboard</h2><p class="muted" id="welcomeCopy">Here is a quick look at your demo workspace.</p>
+        <div class="grid">
+          <article class="card"><p class="muted">Profile type</p><div class="dash-stat" id="roleTitle">Fundraiser</div></article>
+          <article class="card"><p class="muted" id="metricOneLabel">My demo campaigns</p><div class="dash-stat" id="metricOne">3</div></article>
+          <article class="card"><p class="muted">Account status</p><div class="dash-stat">Demo</div></article>
+        </div>
+        <div class="section-head"><h2>Recent activity</h2><button class="outline" data-dash="activity">View all</button></div>
+        <div class="dash-list"><div class="dash-item"><div><strong>Welcome to CapitalNest</strong><p>Your demo workspace is ready to explore.</p></div><small>Just now</small></div><div class="dash-item"><div><strong>Explore sample campaigns</strong><p>See how campaign listings are presented.</p></div><small>Demo</small></div></div>
+      </div>
+      <div class="dash-panel" id="dash-campaigns">
+        <div class="dash-top"><div><h2>My Campaigns</h2><p class="muted">Manage sample campaigns in this demo.</p></div><button class="primary" id="showCampaignForm">+ Create campaign</button></div>
+        <div id="campaignList" class="dash-list"><div class="dash-item"><div><strong>Clean Water for Communities</strong><p>Giving · Sample campaign</p></div><span class="tag">Draft demo</span></div><div class="dash-item"><div><strong>Learning Tools for Students</strong><p>Giving · Sample campaign</p></div><span class="tag">Draft demo</span></div><div class="dash-item"><div><strong>Green Energy Idea</strong><p>Ventures · Sample concept</p></div><span class="tag">Demo only</span></div></div>
+        <form id="campaignForm" class="dash-form" hidden><h3>Create a demo campaign</h3><p class="muted">Use fictional information only. This will add a temporary item on this screen.</p><label for="campaignName">Campaign title</label><input id="campaignName" required maxlength="70" placeholder="e.g. Community Learning Project"><div class="form-grid"><div><label for="campaignType">Campaign type</label><select id="campaignType"><option>Giving</option><option>Business concept</option></select></div><div><label for="campaignGoal">Demo target (optional)</label><input id="campaignGoal" placeholder="e.g. GH₵ 5,000"></div></div><label for="campaignDescription">Short description</label><textarea id="campaignDescription" maxlength="240" placeholder="What is this campaign about?"></textarea><div class="actions"><button class="primary" type="submit">Add demo campaign</button><button class="outline" type="button" id="cancelCampaign">Cancel</button></div></form>
+      </div>
+      <div class="dash-panel" id="dash-activity"><h2>My Activity</h2><p class="muted">A sample timeline of activity on your account.</p><div class="dash-list"><div class="dash-item"><div><strong>Dashboard opened</strong><p>You visited your CapitalNest demo dashboard.</p></div><small>Today</small></div><div class="dash-item"><div><strong>Sample campaigns loaded</strong><p>Three fictional listings are available to explore.</p></div><small>Demo</small></div><div class="dash-item"><div><strong>Profile type selected</strong><p id="activityRole">Fundraiser view selected.</p></div><small>Today</small></div></div></div>
+      <div class="dash-panel" id="dash-notifications"><h2>Notifications</h2><p class="muted">Example platform updates.</p><div class="dash-list"><div class="dash-item"><div><strong>Welcome to CapitalNest</strong><p>Your demo workspace is ready. Explore the sections from the dashboard menu.</p></div><span class="tag">New</span></div><div class="dash-item"><div><strong>Important demo notice</strong><p>Real accounts and transactions are not enabled in this prototype.</p></div><span class="tag">Info</span></div></div></div>
+      <div class="dash-panel" id="dash-profile"><h2>Profile</h2><p class="muted">Example account details for this demo session.</p><div class="card"><div class="profile-line"><small>Display name</small><div id="profileName"><strong>CapitalNest Explorer</strong></div></div><div class="profile-line"><small>Email address</small><div id="profileEmail"><strong>demo@example.com</strong></div></div><div class="profile-line"><small>Account type</small><div id="profileRole"><strong>Fundraiser</strong></div></div><div class="profile-line"><small>Account status</small><div><span class="tag">Demo only</span></div></div></div><p class="muted">Profile editing and secure account settings will be added only when a proper account system is built.</p></div>
+    </div>
+  </div>
+  <div class="actions"><button class="outline" data-page="home">Return to homepage</button></div>
+</section>
+</main>
+<footer>CAPITALNEST · Where Great Ideas Find Capital.<br><br>Prototype only. No real accounts, fundraising, investments or payments.</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  const pages=[...document.querySelectorAll('.page')];
+  const navButtons=[...document.querySelectorAll('nav [data-page]')];
+  const toast=document.getElementById('toast'); let toastTimer;
+  function notify(message){toast.textContent=message;toast.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.style.display='none',2600)}
+  function showPage(id){if(!document.getElementById(id)){notify('That section is not available yet.');return}pages.forEach(p=>p.classList.toggle('active',p.id===id));navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+  function showDash(id){document.querySelectorAll('.dash-panel').forEach(p=>p.classList.toggle('active',p.id==='dash-'+id));document.querySelectorAll('[data-dash]').forEach(b=>b.classList.toggle('selected',b.dataset.dash===id));}
+  document.addEventListener('click',function(e){
+    const pageButton=e.target.closest('[data-page]');if(pageButton){e.preventDefault();showPage(pageButton.dataset.page);return}
+    const dashButton=e.target.closest('[data-dash]');if(dashButton){showDash(dashButton.dataset.dash);return}
+    const roleButton=e.target.closest('[data-role]');if(roleButton){document.querySelectorAll('[data-role]').forEach(b=>b.classList.toggle('selected',b===roleButton));const labels={fundraiser:'Fundraiser',supporter:'Supporter',investor:'Investor interest'};const role=roleButton.dataset.role;document.getElementById('roleTitle').textContent=labels[role];document.getElementById('profileRole').innerHTML='<strong>'+labels[role]+'</strong>';document.getElementById('activityRole').textContent=labels[role]+' view selected.';document.getElementById('metricOneLabel').textContent=role==='fundraiser'?'My demo campaigns':role==='supporter'?'Sample campaigns to explore':'Business concepts to review';document.getElementById('metricOne').textContent=role==='fundraiser'?'3':'3';document.getElementById('welcomeTitle').textContent=role==='fundraiser'?'Welcome, Fundraiser':role==='supporter'?'Welcome, Supporter':'Welcome, Investor Explorer';document.getElementById('welcomeCopy').textContent=role==='investor'?'Review educational sample business concepts. No investment offers are available.':'Here is a quick look at your demo workspace.';return}
+    if(e.target.closest('#showCampaignForm')){document.getElementById('campaignForm').hidden=false;document.getElementById('campaignName').focus();return}
+    if(e.target.closest('#cancelCampaign')){document.getElementById('campaignForm').reset();document.getElementById('campaignForm').hidden=true;return}
+  });
+  document.getElementById('campaignForm').addEventListener('submit',function(e){e.preventDefault();const title=document.getElementById('campaignName').value.trim();if(!title)return;const type=document.getElementById('campaignType').value;const goal=document.getElementById('campaignGoal').value.trim();const description=document.getElementById('campaignDescription').value.trim();const item=document.createElement('div');item.className='dash-item';const info=document.createElement('div');const strong=document.createElement('strong');strong.textContent=title;const p=document.createElement('p');p.textContent=type+' · '+(description||'Temporary demo campaign')+(goal?' · '+goal:'');info.append(strong,p);const tag=document.createElement('span');tag.className='tag';tag.textContent='New demo';item.append(info,tag);document.getElementById('campaignList').prepend(item);document.getElementById('campaignForm').reset();document.getElementById('campaignForm').hidden=true;notify('Demo campaign added for this session only.');showDash('campaigns');});
+  document.getElementById('signupForm').addEventListener('submit',function(e){e.preventDefault();const name=document.getElementById('displayName').value.trim();const email=document.getElementById('email').value.trim();if(!name)return;document.getElementById('profileName').innerHTML='';const n=document.createElement('strong');n.textContent=name;document.getElementById('profileName').append(n);document.getElementById('profileEmail').innerHTML='';const em=document.createElement('strong');em.textContent=email;document.getElementById('profileEmail').append(em);notify('Demo form successful. No information was saved.');showPage('dashboard');showDash('overview');});
+  document.getElementById('loginForm').addEventListener('submit',function(e){e.preventDefault();notify('Demo login successful. No account was accessed.');showPage('dashboard');showDash('overview');});
+})();
+</script>
+</body>
+</html>
